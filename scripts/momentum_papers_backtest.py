@@ -1,5 +1,5 @@
 # Backtests the 12-1, Bro and Pandhe momentum strategies from the methods PDF on the Japan TOPIX data.
-# Run from the repo root: python scripts/momentum_papers_backtest.py (add --selftest-synthetic to test Bro on fake volume).
+# Run from the repo root: python scripts/momentum_papers_backtest.py
 
 from __future__ import annotations
 
@@ -42,7 +42,6 @@ class Data:
     bench: pd.Series               # TOPIX ETF close
     turnover: pd.DataFrame | None = None   # Date x Code, yen traded
     mcap: pd.DataFrame | None = None       # Date x Code, yen market cap
-    synthetic: bool = False
     first_valid: pd.Series = field(default=None)
     last_valid: pd.Series = field(default=None)
 
@@ -53,7 +52,7 @@ def _read_wide(path: Path) -> pd.DataFrame:
     return df.sort_index()
 
 
-def load_data(root: Path, synthetic: bool = False, seed: int = 7) -> Data:
+def load_data(root: Path) -> Data:
     px = _read_wide(root / "topix" / "02_daily_prices_adjusted.csv")
     close = px.filter(like="_Close")
     close.columns = [c.replace("_Close", "") for c in close.columns]
@@ -71,22 +70,14 @@ def load_data(root: Path, synthetic: bool = False, seed: int = 7) -> Data:
     etf = pd.read_csv(root / "data_csv" / "topix_etf_1306_prices.csv", index_col=0, parse_dates=True)
     bench = etf["Close"].sort_index()
 
-    d = Data(close=close, member=member, sectors=sectors, bench=bench, synthetic=synthetic)
+    d = Data(close=close, member=member, sectors=sectors, bench=bench)
 
     # Optional files (Date x code, yen) that switch on the liquidity filter, top-500 universe and Bro
     inp = root / "momentum_inputs"
-    if synthetic:
-        rng = np.random.default_rng(seed)
-        shares = pd.Series(rng.lognormal(18, 1.2, close.shape[1]), index=close.columns)
-        d.mcap = close.mul(shares, axis=1)
-        noise = rng.lognormal(0, 0.6, close.shape)
-        d.turnover = d.mcap * 0.004 * noise
-        d.turnover = d.turnover.where(close.notna())
-    else:
-        if (inp / "turnover_value_wide.csv").exists():
-            d.turnover = _read_wide(inp / "turnover_value_wide.csv").reindex(index=close.index, columns=close.columns)
-        if (inp / "market_cap_wide.csv").exists():
-            d.mcap = _read_wide(inp / "market_cap_wide.csv").reindex(index=close.index, columns=close.columns)
+    if (inp / "turnover_value_wide.csv").exists():
+        d.turnover = _read_wide(inp / "turnover_value_wide.csv").reindex(index=close.index, columns=close.columns)
+    if (inp / "market_cap_wide.csv").exists():
+        d.mcap = _read_wide(inp / "market_cap_wide.csv").reindex(index=close.index, columns=close.columns)
 
     d.first_valid = close.apply(pd.Series.first_valid_index)
     d.last_valid = close.apply(pd.Series.last_valid_index)
@@ -442,10 +433,9 @@ def metrics(nav: pd.Series, bench: pd.Series | None = None) -> dict:
 
 
 def write_report(results: list[Result], benches: dict[str, pd.Series], liqim: pd.Series | None,
-                 bro_ls: pd.Series | None, out_dir: Path, synthetic: bool) -> Path:
+                 bro_ls: pd.Series | None, out_dir: Path) -> Path:
     out_dir.mkdir(parents=True, exist_ok=True)
-    tag = "_SYNTHETIC_TEST" if synthetic else ""
-    xlsx = out_dir / f"momentum_papers_report{tag}.xlsx"
+    xlsx = out_dir / "momentum_papers_report.xlsx"
     bench = benches["TOPIX ETF 1306 (price)"]
 
     summ = []
@@ -476,10 +466,6 @@ def write_report(results: list[Result], benches: dict[str, pd.Series], liqim: pd
     monthly_ret.index = monthly_ret.index.strftime("%Y-%m")
 
     with pd.ExcelWriter(xlsx, engine="openpyxl") as xw:
-        if synthetic:
-            pd.DataFrame({"WARNING": ["Turnover and market cap in this file are RANDOM numbers. "
-                                      "This run only tests that the code works. Do not use the results."]}
-                         ).to_excel(xw, "README", index=False)
         summary.to_excel(xw, "Summary")
         navs.to_excel(xw, "NAV daily")
         monthly_ret.to_excel(xw, "Monthly returns")
@@ -523,8 +509,8 @@ def write_report(results: list[Result], benches: dict[str, pd.Series], liqim: pd
         ws.freeze_panes = "B2"
     wb.save(xlsx)
 
-    summary.to_csv(out_dir / f"summary{tag}.csv")
-    navs.to_csv(out_dir / f"nav_daily{tag}.csv")
+    summary.to_csv(out_dir / "summary.csv")
+    navs.to_csv(out_dir / "nav_daily.csv")
     return xlsx
 
 
@@ -535,15 +521,13 @@ def main(argv=None) -> int:
     ap.add_argument("--out", default=None, help="output folder (default <root>/momentum_papers)")
     ap.add_argument("--liqc-mode", default="diff", choices=["diff", "log"])
     ap.add_argument("--bro-cost-bps", type=float, default=0.0)
-    ap.add_argument("--selftest-synthetic", action="store_true")
     a = ap.parse_args(argv)
     root = Path(a.root)
     out = Path(a.out) if a.out else root / "momentum_papers"
 
-    d = load_data(root, synthetic=a.selftest_synthetic)
+    d = load_data(root)
     print(f"Prices: {d.close.shape[1]} stocks, {d.close.index[0].date()} -> {d.close.index[-1].date()}")
-    print(f"Turnover data: {'yes' if d.turnover is not None else 'NO'}   Market cap data: {'yes' if d.mcap is not None else 'NO'}"
-          + ("   (SYNTHETIC)" if d.synthetic else ""))
+    print(f"Turnover data: {'yes' if d.turnover is not None else 'NO'}   Market cap data: {'yes' if d.mcap is not None else 'NO'}")
 
     # Assumptions that apply to every strategy
     note("All", "Prices",
@@ -647,11 +631,11 @@ def main(argv=None) -> int:
 
     first_trade = min(r.monthly["exec_date"].iloc[0] for r in results)
     benches = run_benchmarks(d, first_trade, d.close.index[-1])
-    xlsx = write_report(results, benches, liqim, bro_ls, out, d.synthetic)
+    xlsx = write_report(results, benches, liqim, bro_ls, out)
 
     # Print a quick summary
     pd.set_option("display.width", 200)
-    s = pd.read_csv(out / f"summary{'_SYNTHETIC_TEST' if d.synthetic else ''}.csv", index_col=0)
+    s = pd.read_csv(out / "summary.csv", index_col=0)
     cols = ["Total return", "CAGR", "Ann. volatility", "Sharpe (rf=0)", "Max drawdown", "Avg monthly one-way turnover"]
     print(s[[c for c in cols if c in s]].round(4).to_string())
     print(f"\nReport: {xlsx}")

@@ -8,7 +8,6 @@ Run from the repo root: `python scripts/momentum_papers_backtest.py` (about 2 mi
 - `../scripts/momentum_papers_backtest.py`: the backtest
 - `momentum_papers_report.xlsx`: summary, daily NAV, monthly returns, every rebalance and holding, assumptions
 - `summary.csv`, `nav_daily.csv`: same results as CSV
-- `momentum_papers_report_SYNTHETIC_TEST.xlsx`: code test only, run with RANDOM volume/market-cap data to prove the Bro and liquidity-filter paths work. Results are meaningless.
 
 ## Results (1 Feb 2022 – 30 Jun 2026, after costs)
 
