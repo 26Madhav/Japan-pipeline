@@ -1,0 +1,11 @@
+FILTER 2 SUMMARY (ROE > 15% OR ROCE > 15%, every year 2021-2023)
+=================================================================
+Entered Filter 2 (Filter 1 survivors): 1,280
+PASSED: 387
+REJECTED: 893
+Pass rate: 30.2%
+
+Rejections by year (most common failing year):
+    2021: failed in 742 stocks
+    2023: failed in 690 stocks
+    2022: failed in 657 stocks

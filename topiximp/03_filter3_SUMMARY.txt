@@ -1,0 +1,6 @@
+FILTER 3 SUMMARY (Alpha/Beta vs all indices, every year 2021-2023)
+=================================================================
+Entered Filter 3 (Filter 2 survivors): 387
+PASSED: 67
+REJECTED: 320
+Pass rate: 17.3%

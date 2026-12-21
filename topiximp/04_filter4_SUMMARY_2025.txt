@@ -1,0 +1,9 @@
+FILTER FUNNEL SUMMARY: Lookback [2022, 2023, 2024], Ranking Year 2024
+=================================================================
+Total stocks considered: 2,313
+Filter 1 Stage A Pass (TOPIX member): 1,634
+Filter 1 Stage B Pass (Complete Data): 1,069
+Filter 2 Pass (ROE>11% or ROCE>11% every year): 349
+Filter 3 Pass (Beta>0.7 & Alpha>0 every year): 69
+Filter 4 Rankable: 69
+Filter 4 Pass (Cheapest 50%): 34

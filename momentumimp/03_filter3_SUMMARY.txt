@@ -1,0 +1,7 @@
+MOMENTUM FILTER 3 SUMMARY (avg ROE>10% OR avg ROCE>10%)
+=================================================================
+Years averaged over: [2021, 2022, 2023]
+Entered: 205
+PASSED: 115
+REJECTED: 90
+Pass rate: 56.1%

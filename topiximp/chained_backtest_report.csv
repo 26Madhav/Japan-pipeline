@@ -1,0 +1,3 @@
+Portfolio,Initial Capital,Total Returns,Final Capital,Annualized Returns,Annualized Volatility,Downside Volatility,Max Drawdown,Max Drawdown Start,Max Drawdown Trough,Max Drawdown Recovery,Max Drawdown Period (days),Accuracy,Gain/Loss Ratio,Calmar Ratio,Sharpe Ratio,Sortino Ratio,Days Simulated,Start Date,End Date
+ROE_RoCE_Filter_Chained,100000.0,5.17,105172.47,2.64,20.12,22.82,19.57,2024-07-17,2024-08-05,2025-07-30,378,55.12,0.8537,0.13,0.13,0.12,488,2024-04-01,2026-04-01
+TOPIX_Continuous,100000.0,41.5,141501.52,19.63,684.02,100.02,91.01,2026-02-27,2026-03-31,NOT YET RECOVERED,,54.92,3.2309,0.22,0.03,0.2,488,2024-04-01,2026-04-01

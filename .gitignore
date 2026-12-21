@@ -1,0 +1,12 @@
+__pycache__/
+*.pyc
+.DS_Store
+*.tmp
+
+# Exclude raw bulk dump files > 100MB (GitHub 100MB per-file limit)
+data_merged/
+data_filtered/daily_quotes_nikkei225.csv
+data_csv/daily_quotes_*.csv
+data_csv/info_*.csv
+data_csv/fs_details_*.csv
+data_csv/statements_*.csv

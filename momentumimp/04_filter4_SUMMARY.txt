@@ -1,0 +1,7 @@
+MOMENTUM FILTER 4 SUMMARY (cheapest 50% by PE+PB+PS composite, 2023)
+=================================================================
+Entered: 115
+Excluded (missing data): 0
+Rankable: 115
+PASSED (cheapest 50%): 57
+Did not pass: 58

@@ -1,0 +1,30 @@
+MOMENTUM FILTER 1 SUMMARY (History - same as Value)
+=================================================================
+Total stocks considered: 2,313
+
+STAGE A - TOPIX member in 2021, 2022, AND 2023:
+    Passed:   1,821
+    Rejected: 492
+
+STAGE B - Complete ROE/ROCE/PE/PB/PS for 2021-2023 (Stage A survivors only):
+    Passed:   1,280
+    Rejected: 541
+
+FINAL RESULT: 1,280 / 2,313 stocks passed both stages (55.3%)
+
+Top Stage B failure reasons:
+    PE_2021: missing in 237 rejected stocks
+    PE_2023: missing in 161 rejected stocks
+    PE_2022: missing in 121 rejected stocks
+    ROCE_2021: missing in 118 rejected stocks
+    ROCE_2023: missing in 118 rejected stocks
+    ROE_2021: missing in 116 rejected stocks
+    ROCE_2022: missing in 104 rejected stocks
+    ROE_2023: missing in 95 rejected stocks
+    ROE_2022: missing in 91 rejected stocks
+    PB_2021: missing in 22 rejected stocks
+    PB_2023: missing in 22 rejected stocks
+    PS_2023: missing in 20 rejected stocks
+    PS_2021: missing in 19 rejected stocks
+    PB_2022: missing in 9 rejected stocks
+    PS_2022: missing in 5 rejected stocks

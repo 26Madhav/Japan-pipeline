@@ -1,0 +1,7 @@
+FILTER 4 SUMMARY (cheapest 50% by PE+PB+PS composite, 2023 data)
+=================================================================
+Entered Filter 4 (Filter 3 survivors): 67
+Excluded (missing PE/PB/PS data): 0
+Rankable: 67
+PASSED (cheapest 50%): 33
+Did not pass (more expensive half): 34

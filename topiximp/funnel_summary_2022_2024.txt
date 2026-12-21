@@ -1,0 +1,7 @@
+Funnel: 2022-24 window  (years=[2022, 2023, 2024], valuation_year=2024)
+
+TOPIX Index Universe             2313 stocks
+Filter 1 (3yr data avail)        1069 stocks  (reject 1244)
+Filter 2 (Profitability)          341 stocks  (reject 728)
+Filter 3 (Alpha/Beta)              68 stocks  (reject 273)
+Filter 4 (Valuation)               34 stocks  (reject 34)

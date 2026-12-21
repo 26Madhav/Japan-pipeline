@@ -1,0 +1,6 @@
+MOMENTUM FILTER 2 SUMMARY (Alpha/Beta, every single year 2021-2023)
+=================================================================
+Entered: 1,280
+PASSED: 205
+REJECTED: 1,075
+Pass rate: 16.0%

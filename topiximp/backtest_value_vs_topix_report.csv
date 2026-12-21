@@ -1,0 +1,7 @@
+Checkpoint,Portfolio,Initial Capital,Total Returns,Final Capital,Annualized Returns,Annualized Volatility,Downside Volatility,Max Drawdown,Max Drawdown Start,Max Drawdown Trough,Max Drawdown Recovery,Max Drawdown Period (days),Accuracy,Gain/Loss Ratio,Calmar Ratio,Sharpe Ratio,Sortino Ratio,Days Simulated,Start Date,End Date
+April 2025,Filter2_EqualWeight_Portfolio,100000.0,-4.26,95739.4,-4.4,20.31,23.11,19.57,2024-07-17,2024-08-05,NOT YET RECOVERED,,52.87,0.8696,-0.22,-0.22,-0.19,244,2024-04-01,2025-04-01
+April 2025,TOPIX_Benchmark,100000.0,0.17,100172.05,0.18,22.27,25.47,22.82,2024-07-11,2024-08-05,NOT YET RECOVERED,,52.87,0.905,0.01,0.01,0.01,244,2024-04-01,2025-04-01
+April 2026,Filter2_EqualWeight_Portfolio,100000.0,1.52,101524.14,0.78,19.96,22.63,19.57,2024-07-17,2024-08-05,2025-08-01,380,54.71,0.8519,0.04,0.04,0.03,488,2024-04-01,2026-04-01
+April 2026,TOPIX_Benchmark,100000.0,41.5,141501.52,19.63,684.02,100.02,91.01,2026-02-27,2026-03-31,NOT YET RECOVERED,,54.92,3.2309,0.22,0.03,0.2,488,2024-04-01,2026-04-01
+Latest Available,Filter2_EqualWeight_Portfolio,100000.0,4.83,104829.34,2.13,19.06,21.77,19.57,2024-07-17,2024-08-05,2025-08-01,380,52.92,0.8689,0.11,0.11,0.1,565,2024-04-01,2026-07-24
+Latest Available,TOPIX_Benchmark,100000.0,54.71,154706.76,21.49,635.81,93.11,91.01,2026-02-27,2026-03-31,2026-05-13,75,54.69,3.0268,0.24,0.03,0.23,565,2024-04-01,2026-07-24
