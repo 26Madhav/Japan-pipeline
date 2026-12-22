@@ -280,6 +280,7 @@ def _format(xlsx: Path) -> None:
                 for row in ws.iter_rows(min_row=2, min_col=j, max_col=j):
                     for cell in row:
                         cell.number_format = "0.0%"
+        mp._fix_dates(ws)
         ws.freeze_panes = "B2"
     wb.save(xlsx)
 

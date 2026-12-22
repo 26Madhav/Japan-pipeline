@@ -441,6 +441,7 @@ def write_report(results: list[Result], benches: dict[str, pd.Series], liqim: pd
     summ = []
     for r in results:
         m = metrics(r.nav, bench)
+        m["Start"] = r.monthly["exec_date"].iloc[0].date()  # first trade date, same as TOPIX
         m.update({"Strategy": r.name, "Avg holdings": r.monthly["n_holdings"].mean(),
                   "Avg monthly one-way turnover": r.monthly["turnover_one_way"].iloc[1:].mean(),
                   "Cost per side (bps)": r.costs_bps_side,
@@ -502,6 +503,7 @@ def write_report(results: list[Result], benches: dict[str, pd.Series], liqim: pd
                 for row in ws.iter_rows(min_row=2, min_col=j, max_col=j):
                     for cell in row:
                         cell.number_format = "0.00"
+        _fix_dates(ws)
         if ws.title == "Assumptions":
             ws.column_dimensions["A"].width = 12
             ws.column_dimensions["B"].width = 22
@@ -512,6 +514,19 @@ def write_report(results: list[Result], benches: dict[str, pd.Series], liqim: pd
     summary.to_csv(out_dir / "summary.csv")
     navs.to_csv(out_dir / "nav_daily.csv")
     return xlsx
+
+
+def _fix_dates(ws) -> None:
+    """Show dates as YYYY-MM-DD in columns wide enough to read."""
+    if ws.cell(1, 1).value is None and ws.max_row > 1 and ws.cell(2, 1).is_date:
+        ws.cell(1, 1).value = "Date"
+    for col in ws.iter_cols(min_row=2):
+        if any(c.is_date for c in col):
+            for c in col:
+                if c.is_date:
+                    c.number_format = "YYYY-MM-DD"
+            dim = ws.column_dimensions[col[0].column_letter]
+            dim.width = max(dim.width or 0, 12)
 
 
 def main(argv=None) -> int:
